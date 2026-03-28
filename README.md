@@ -1,63 +1,93 @@
 # Weather Dashboard Training UI
 
-Welcome! This is a simple, single-page web application built to display weather forecasts for major cities. It was designed to be fast and visually appealing using React and Tailwind CSS. 
+This is a lightweight, single-page web application built using React and Tailwind CSS to display weather information for multiple cities in a clean and interactive way.
 
-Every time you click a city button, the application seamlessly updates a window at the bottom of the screen with a live AccuWeather widget—without ever navigating or reloading the web page!
-
----
-
-## 🏗️ How the Pieces Fit Together (For Beginners)
-
-If you're not a programmer, looking at a folder full of code can be incredibly overwhelming. Here is a human-readable explanation of exactly how our files connect to build the website you see on your screen.
-
-Think of building this website exactly like building a house.
-
-### The Foundation
-- **`index.html`**
-  This is the absolute foundation of the website. When your browser opens the project, this is the very first file it looks at. Inside of it is a single, empty box (a `<div>` with the ID "root"). Everything else we build will be dynamically poured into this empty box.
-
-### The Moving Trucks (Configuration)
-- **`package.json`**
-  This file is simply a shopping list of all the tools we need from the internet to build our house (like React for building things, and Tailwind for painting things). When we type `npm install`, the terminal looks at this file to know what to download.
-- **`vite.config.js`**
-  Vite is a tool that takes all of our code, bundles it up lightning fast, and serves it to your browser. This file just tells Vite that we are using React pieces.
-
-### The Painters (Styling)
-- **`tailwind.config.js` & `postcss.config.js`**
-  We use a tool called Tailwind CSS to cleanly style our website. Instead of writing long CSS files, Tailwind lets us snap styles together using short words (like `text-white` or `bg-orange-500`). These configuration files tell Tailwind where to look for those words so it can paint the screen.
-- **`src/index.css`**
-  This is the global paint bucket. Our code injects all of the Tailwind styles into this file so the entire app can access them.
-
-### The Construction Workers
-- **`src/main.jsx`**
-  This file is the foreman. It grabs the empty box from `index.html` and says, "Hey, take all of the visual work built inside the app and place it right here." It connects the logic to the foundation.
-- **`src/App.jsx`** *(The most important file)*
-  This is the actual house! This single file contains all the buttons you click, the "Weather Dashboard" title, the orange colors, and the empty window (`<iframe>`) that loads the AccuWeather website. 
-  When a user clicks a button, this file remembers which city was clicked and tells the `<iframe>` to load a new link. It is the absolute brain of the website.
+When a user clicks on any city button, the interface updates instantly and loads the corresponding weather dashboard below using an embedded view—without refreshing or navigating away from the page. The goal of this setup is to demonstrate dynamic UI updates and smooth user interaction.
 
 ---
 
-## 🚀 Step-by-Step Recreation Guide
+## Project Context
 
-If you ever need to rebuild this exact project from scratch as an engineer, follow these instructions:
+This implementation is created as a **training prototype**.
 
-### Step 1: Initialize the Project
-Open your terminal and create a new project folder using the Vite generator:
+* The current setup uses embedded weather pages (via iframe) only for demonstration purposes.
+* In the actual implementation, this will be replaced with a **Grafana dashboard integration**.
+* Real-time weather data, analytics, and monitoring panels will be visualized using Grafana instead of external sites.
+* This version focuses on validating UI behavior, state management, and user interaction flow before integrating real data systems.
+
+---
+
+## How the Application Works
+
+The structure of the application can be understood as a simple flow of responsibility across files:
+
+### Entry Point
+
+* **`index.html`**
+  Acts as the base container with a root `<div>` where the React app is rendered.
+
+### Project Configuration
+
+* **`package.json`**
+  Defines dependencies like React, Vite, and Tailwind CSS.
+
+* **`vite.config.js`**
+  Configures Vite for fast development and bundling.
+
+### Styling Layer
+
+* **`tailwind.config.js` & `postcss.config.js`**
+  Enable and configure Tailwind CSS.
+
+* **`src/index.css`**
+  Imports Tailwind styles globally.
+
+### Core Application Logic
+
+* **`src/main.jsx`**
+  Connects the React app to the DOM.
+
+* **`src/App.jsx`**
+  Controls:
+
+  * UI rendering
+  * City selection logic
+  * Dynamic iframe updates
+  * Active button styling
+
+---
+
+## Key Features
+
+* Single-page dynamic UI (no reload/navigation)
+* Interactive city selection (8 cities)
+* Embedded weather dashboard (training purpose)
+* Clean and responsive design using Tailwind CSS
+* Smooth UI updates using React state
+
+---
+
+## Steps to Recreate the Application
+
+### 1. Initialize Project
+
 ```bash
 npx create-vite@latest weather-viewer --template react
 cd weather-viewer
 npm install
 ```
 
-### Step 2: Install Styling Tools (Tailwind CSS)
-Next, install the required packages to handle our styling:
+### 2. Install Tailwind CSS
+
 ```bash
 npm install -D tailwindcss postcss autoprefixer
 npx tailwindcss init -p
 ```
 
-### Step 3: Configure Tailwind CSS
-Open the `tailwind.config.js` file generated in the previous step, and update it to look exactly like this:
+### 3. Configure Tailwind
+
+Update `tailwind.config.js`:
+
 ```javascript
 export default {
   content: [
@@ -71,31 +101,43 @@ export default {
 }
 ```
 
-### Step 4: Inject Tailwind into the Global CSS
-Open your global styling file at `src/index.css`. Delete whatever sample code is inside it and paste these directives:
+### 4. Add Tailwind to CSS
+
+Update `src/index.css`:
+
 ```css
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 ```
 
-### Step 5: Build the Interface Logic
-Open `src/App.jsx`. Overwrite everything inside it with the finalized React code from this repository. Our code creates an array of 8 distinct cities alongside their exact AccuWeather widget URLs and dynamically maps them as click-able buttons.
+### 5. Build UI Logic
 
-### Step 6: Start the Server
-Run the local development server to test your changes live on your browser:
+Update `src/App.jsx`:
+
+* Define city names and their weather URLs
+* Render buttons dynamically
+* Use state to track selected city
+* Update iframe source on button click
+
+### 6. Run the Application
+
 ```bash
 npm run dev
 ```
 
 ---
 
-## 🌍 Pushing to GitHub
-
-We are keeping this code safe by connecting it directly to a remote GitHub repository. To push updates here whenever you make changes in the future:
+## Version Control (GitHub)
 
 ```bash
 git add .
-git commit -m "Your updated message"
+git commit -m "Update message"
 git push origin main
 ```
+
+---
+
+## Summary
+
+This application demonstrates how a modern frontend can dynamically update content within the same page using React. The current version serves as a UI and interaction prototype, and will be extended with real-time data visualization using Grafana in future iterations.
